@@ -4,7 +4,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { ScrollTextReveal } from "@/components/ui/ScrollTextReveal";
 import { MediaArchive } from "@/components/MediaArchive";
 import { HorizontalFilmstrip } from "@/components/HorizontalFilmstrip";
-import { ScrollDepthScene } from "@/components/ScrollDepthScene";
 import { CoverageShowcase } from "@/components/coverage/CoverageShowcase";
 import { SocialStatsShowcase } from "@/components/social/SocialStatsShowcase";
 import { PinnedReveal } from "@/components/PinnedReveal";
@@ -29,10 +28,12 @@ export default function HomePage() {
         <div className="hero-content">
 
           <h1 id="hero-title">Marcos<br />Ullauri<span className="hero-period">.</span></h1>
-          <div className="hero-bottom">
+          <div className="home-hero-actions">
             <p className="kicker">Creador de historias visuales</p>
-            {/* <p className="hero-role">Historias reales. Miradas que permanecen.</p> */}
-            {/* <Link className="text-link" href="/memorias/">Entrar al archivo</Link> */}
+            <div className="home-hero-links">
+              <Link className="home-hero-primary" href="/stories/">Explorar historias <span aria-hidden="true">↗</span></Link>
+              <a className="home-hero-secondary" href="#archivo-visual">Ver archivo visual <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
         </div>
         {/* <span className="hero-index" aria-hidden="true">NOROCCIDENTE · ECUADOR</span> */}
@@ -48,6 +49,18 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section> */}
+
+      <nav className="home-section-nav" aria-label="Explorar el portafolio">
+        <div className="home-section-nav-inner">
+          <span className="home-section-nav-label">Explorar</span>
+          <div className="home-section-nav-links">
+            <Link href="/stories/">Historias</Link>
+            <Link href="/coverage/">Coberturas</Link>
+            <Link href="/memorias/">Memorias</Link>
+            <Link href="/about/">Sobre Marcos</Link>
+          </div>
+        </div>
+      </nav>
 
       <MediaArchive />
       <HorizontalFilmstrip />
