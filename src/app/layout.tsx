@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { AmbientSoundToggle } from "@/components/AmbientSoundToggle";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import "@/styles/globals.css";
+import "@/styles/home-editorial.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 

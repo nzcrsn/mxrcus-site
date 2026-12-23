@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/ui/Reveal";
-import { ScrollTextReveal } from "@/components/ui/ScrollTextReveal";
-import { MediaArchive } from "@/components/MediaArchive";
-import { HorizontalFilmstrip } from "@/components/HorizontalFilmstrip";
-import { ScrollDepthScene } from "@/components/ScrollDepthScene";
+import { HomeMotion } from "@/components/home/HomeMotion";
 import { CoverageShowcase } from "@/components/coverage/CoverageShowcase";
-import { SocialStatsShowcase } from "@/components/social/SocialStatsShowcase";
-import { PinnedReveal } from "@/components/PinnedReveal";
+
+const frames = [
+  { src: "/media/photography/frames/frame-01.webp", title: "Expo Cebú 2026", type: "Retrato de evento", shape: "portrait" },
+  { src: "/media/photography/frames/frame-02.jpg", title: "Expogan Pedro Vicente 2026", type: "Cobertura fotográfica", shape: "landscape" },
+  { src: "/media/photography/frames/frame-03.webp", title: "El Cortijo", type: "Archivo visual", shape: "portrait" }
+] as const;
+
+const statement = "Observar con atención. Acercarse con respeto. Contar lo que merece permanecer.";
 
 export default function HomePage() {
   const structuredData = {
@@ -22,72 +24,90 @@ export default function HomePage() {
   };
 
   return (
-    <main id="main">
+    <main id="main" className="cinema-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-media"><Image src="/media/photography/hero.jpg" alt="Marcos Ullauri" fill priority sizes="100vw" /></div>
-        <div className="hero-content">
-
-          <h1 id="hero-title">Marcos<br />Ullauri<span className="hero-period">.</span></h1>
-          <div className="hero-bottom">
-            <p className="kicker">Creador de historias visuales</p>
-            {/* <p className="hero-role">Historias reales. Miradas que permanecen.</p> */}
-            {/* <Link className="text-link" href="/memorias/">Entrar al archivo</Link> */}
+      <HomeMotion>
+        <section className="cinema-hero" aria-labelledby="cinema-title">
+          <div className="cinema-hero-depth" aria-hidden="true">
+            <div className="cinema-hero-photo">
+              <Image src="/media/photography/hero.jpg" alt="" fill priority sizes="100vw" />
+            </div>
           </div>
-        </div>
-        {/* <span className="hero-index" aria-hidden="true">NOROCCIDENTE · ECUADOR</span> */}
-        {/* <span className="hero-index" aria-hidden="true">Creador de historias visuales</span> */}
-      </section>
-
-      {/* <section className="section identity-section" aria-labelledby="identity-title">
-        <div className="container identity-layout">
-
-          <Reveal delay={90} className="identity-copy">
-            <h2 id="identity-title">Cada imagen tiene algo que<em> contar.</em></h2>
-            <p>Me gusta observar, descubrir historias y encontrar nuevas formas de contarlas. A través de la fotografía y el contenido audiovisual, transformo momentos, ideas y experiencias en imágenes que conectan con las personas.</p>
-          </Reveal>
-        </div>
-      </section> */}
-
-      <MediaArchive />
-      <HorizontalFilmstrip />
-      {/* <ScrollDepthScene /> */}
-
-      <section className="section archive-home-section" aria-labelledby="archive-home-title">
-        <div className="container archive-feature">
-          <Reveal className="archive-copy">
-            <p className="eyebrow">Archivo documental</p>
-            <h2 id="archive-home-title">Memorias y Trayectorias</h2>
-            <p>Un proyecto audiovisual que recoge las experiencias, la cultura y la memoria de la gente. Historias de personas que dejaron huella en su comunidad.</p>
-            <Link className="text-link" href="/memorias/">Descubrir el proyecto</Link>
-          </Reveal>
-          <Reveal className="archive-media" delay={140}>
-            <Image src="/media/branding/memorias-banner.webp" alt="Memorias y Trayectorias: entrevistas, documentales, transmisiones, fotografías, vídeos y noticias del noroccidente" fill unoptimized sizes="(max-width: 719px) 100vw, 50vw" />
-            <span className="media-index" aria-hidden="true">01 — MEMORIAS Y TRAYECTORIAS</span>
-          </Reveal>
-        </div>
-        <CoverageShowcase />
-      </section>
-      <SocialStatsShowcase />
-
-      <PinnedReveal>
-        <section className="section about-home-section">
-          <div className="container about-home-layout">
-            <Reveal><p className="eyebrow">Detrás de la cámara</p></Reveal>
-            <Reveal className="about-preview">
-              <ScrollTextReveal text="Observar con atención. Acercarse con respeto. Contar lo que merece permanecer." />
-              <Link className="text-link" href="/about/">Conocer a Marcos</Link>
-            </Reveal>
+          <div className="cinema-hero-shade" aria-hidden="true" />
+          <div className="cinema-hero-content">
+            <p className="cinema-overline cinema-hero-intro"><span /> Fotografía y narrativa visual</p>
+            <h1 id="cinema-title" className="cinema-title">
+              <span className="cinema-title-mask"><span>Marcos</span></span>
+              <span className="cinema-title-mask cinema-title-last"><span>Ullauri<span className="cinema-dot">.</span></span></span>
+            </h1>
+            <div className="cinema-hero-actions">
+              <p>Historias visuales del noroccidente de Ecuador.</p>
+              <Link className="cinema-button" href="/stories/">Explorar historias <span aria-hidden="true">↗</span></Link>
+            </div>
+          </div>
+          <div className="cinema-hero-foot">
+            <a href="#archivo" className="cinema-scroll-link">Desplázate para explorar <span aria-hidden="true">↓</span></a>
+            <span>Marcos Ullauri / Ecuador</span>
           </div>
         </section>
 
-        <section className="section contact-home-section">
-          <div className="container contact-cta">
-            <Reveal className="contact-cta-copy"><ScrollTextReveal as="h2" revealMode="curtain" text="¿Qué merece ser contado?" /></Reveal>
-            <Reveal delay={100}><Link className="text-link" href="/contact/">Hablemos</Link></Reveal>
+        <section id="archivo" className="cinema-archive" aria-labelledby="cinema-archive-title">
+          <div className="cinema-archive-heading">
+            <p className="cinema-overline"><span /> Archivo fotográfico</p>
+            <h2 id="cinema-archive-title">Una mirada<br /><em>en imágenes.</em></h2>
+            <p>Una selección de momentos, encuentros y lugares del archivo visual.</p>
+            <Link className="cinema-inline-link" href="/stories/">Ver el archivo <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="cinema-frames">
+            {frames.map((frame, index) => (
+              <figure className={"cinema-frame cinema-frame-" + frame.shape} key={frame.src}>
+                <div className="cinema-frame-window">
+                  <Image src={frame.src} alt={frame.title} fill sizes="(max-width: 900px) 92vw, 58vw" />
+                </div>
+                <figcaption>
+                  <span className="cinema-frame-number">0{index + 1}</span>
+                  <span className="cinema-frame-caption"><strong>{frame.title}</strong><small>{frame.type}</small></span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
-      </PinnedReveal>
+
+        <section className="cinema-documentary" aria-labelledby="cinema-doc-title">
+          <div className="cinema-doc-copy">
+            <p className="cinema-overline"><span /> Proyecto documental</p>
+            <h2 id="cinema-doc-title">Memorias y <em>Trayectorias</em></h2>
+            <p>Un proyecto audiovisual que recoge las experiencias, la cultura y la memoria de la gente del noroccidente.</p>
+            <Link className="cinema-inline-link" href="/memorias/">Descubrir el proyecto <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="cinema-doc-media">
+            <Image src="/media/branding/memorias-banner.webp" alt="Memorias y Trayectorias" fill sizes="(max-width: 900px) 92vw, 50vw" />
+          </div>
+        </section>
+
+        <section className="cinema-coverage" aria-labelledby="cinema-coverage-title">
+          <div className="cinema-section-top">
+            <div>
+              <p className="cinema-overline"><span /> Trabajo audiovisual</p>
+              <h2 id="cinema-coverage-title">Coberturas <em>& transmisiones.</em></h2>
+            </div>
+            <Link className="cinema-inline-link" href="/coverage/">Ver coberturas <span aria-hidden="true">↗</span></Link>
+          </div>
+          <CoverageShowcase />
+        </section>
+
+        <section className="cinema-closing" aria-labelledby="cinema-closing-title">
+          <p className="cinema-overline"><span /> Detrás de la cámara</p>
+          <p className="cinema-statement" aria-label={statement}>
+            {statement.split(" ").map((word, index) => <span className="cinema-word" aria-hidden="true" key={index}>{word}{" "}</span>)}
+          </p>
+          <Link className="cinema-inline-link" href="/about/">Conocer a Marcos <span aria-hidden="true">↗</span></Link>
+          <div className="cinema-contact">
+            <h2 id="cinema-closing-title">¿Qué merece <em>ser contado?</em></h2>
+            <Link className="cinema-button" href="/contact/">Hablemos <span aria-hidden="true">↗</span></Link>
+          </div>
+        </section>
+      </HomeMotion>
     </main>
   );
 }
