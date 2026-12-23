@@ -11,7 +11,7 @@ const frames = [
   { src: "/media/photography/frames/frame-08.webp", number: "08 - Brand ", orientation: "landscape", label: "COMPOSICIÓN", placeholder: false }
 ] as const;
 export function MediaArchive() {
-  return <section className="section media-archive-section" aria-labelledby="media-archive-title">
+  return <section id="archivo-visual" className="section media-archive-section" aria-labelledby="media-archive-title">
     <div className="container media-archive-layout">
       <div className="media-archive-sticky">
         <p className="eyebrow">Archivo visual</p>
