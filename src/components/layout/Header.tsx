@@ -49,7 +49,8 @@ export function Header() {
       <header className="site-header" data-open={open} data-home={isHome} data-scrolled={scrolled} data-hidden={hidden && !open}>
         <div className="header-bar">
           <Link href="/" className="wordmark" aria-label="Marcos Ullauri — inicio" onClick={() => setOpen(false)}>
-            <span className="wordmark-monogram" aria-hidden="true">m<span>u</span></span>
+            <span className="wordmark-monogram" aria-hidden="true">mu</span>
+            <span className="wordmark-full">Marcos Ullauri</span>
           </Link>
           <nav className="desktop-nav" aria-label="Navegación principal">
             {links.map(([label, href]) => (
