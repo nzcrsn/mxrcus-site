@@ -3477,3 +3477,111 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .coverage-mosaic-image video { transition: none; }
 }
+
+
+/* Home introduction and section links */
+.home-hero-actions {
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  animation: hero-copy-in 700ms var(--ease-out-editorial) 700ms both;
+}
+.home-hero-actions .kicker {
+  margin-bottom: 1rem;
+  color: #fffaf2;
+}
+.home-hero-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .85rem 1.5rem;
+}
+.home-hero-primary,
+.home-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 44px;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.home-hero-primary {
+  padding: .8rem 1.25rem;
+  background: #f4f0e7;
+  color: #20241f;
+  border: 1px solid #f4f0e7;
+  border-radius: 2px;
+  transition: background 180ms ease, color 180ms ease;
+}
+.home-hero-primary:hover {
+  background: #20241f;
+  color: #f4f0e7;
+}
+.home-hero-secondary {
+  color: #fffaf2;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.home-hero-links a:focus-visible,
+.home-section-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.home-section-nav {
+  background: #e9ece8;
+  color: #252a23;
+  border-bottom: 1px solid #a6ada2;
+}
+.home-section-nav-inner {
+  width: min(100% - (2 * var(--gutter)), var(--container));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: .65rem;
+}
+.home-section-nav-label {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.home-section-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem clamp(1rem, 3vw, 3rem);
+}
+.home-section-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .9rem;
+}
+.home-section-nav-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+#archivo-visual {
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 719px) {
+  .home-hero-links {
+    gap: .5rem 1rem;
+  }
+  .home-section-nav-inner {
+    display: block;
+    padding-block: 1rem;
+  }
+  .home-section-nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .15rem 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-actions {
+    animation: none;
+  }
+  .home-hero-primary {
+    transition: none;
+  }
+}
